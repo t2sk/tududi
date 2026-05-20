@@ -1480,6 +1480,13 @@ const QuickCaptureInput = React.forwardRef<
                                             'Capture a thought...'
                                         )}
                                         onKeyDown={(e) => {
+                                            if (
+                                                e.nativeEvent.isComposing ||
+                                                e.keyCode === 229
+                                            ) {
+                                                return;
+                                            }
+
                                             const hasTagSuggestions =
                                                 showTagSuggestions &&
                                                 filteredTags.length > 0;
@@ -1703,6 +1710,13 @@ const QuickCaptureInput = React.forwardRef<
                                             'Capture a thought...'
                                         )}
                                         onKeyDown={(e) => {
+                                            if (
+                                                e.nativeEvent.isComposing ||
+                                                e.keyCode === 229
+                                            ) {
+                                                return;
+                                            }
+
                                             const hasTagSuggestions =
                                                 showTagSuggestions &&
                                                 filteredTags.length > 0;
